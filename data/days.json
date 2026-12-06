@@ -3,248 +3,344 @@
   "2026-11-25": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 1463.884,
+   "down_secs": 0
   },
   "2026-11-26": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 91887.916,
+   "down_secs": 0
   },
   "2026-11-27": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 87887.89600000001,
+   "down_secs": 0
   },
   "2026-11-28": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 81698.52900000001,
+   "down_secs": 0
   },
   "2026-11-29": {
    "checks": 4,
    "down": 2,
-   "slow": 0
+   "slow": 0,
+   "secs": 100990.289,
+   "down_secs": 52463.954
   },
   "2026-11-30": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 58826.302,
+   "down_secs": 0
   },
   "2026-12-01": {
    "checks": 1,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   },
   "2026-12-02": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   },
   "2026-12-03": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 15988.886999999999,
+   "down_secs": 0
   },
   "2026-12-04": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 30941.729,
+   "down_secs": 0
   },
   "2026-12-05": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 83755.17199999999,
+   "down_secs": 0
   },
   "2026-12-06": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 81034.03400000001,
+   "down_secs": 0
   }
  },
  "ingest": {
   "2026-11-25": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 1463.884,
+   "down_secs": 0
   },
   "2026-11-26": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 91887.916,
+   "down_secs": 0
   },
   "2026-11-27": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 87887.89600000001,
+   "down_secs": 0
   },
   "2026-11-28": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 81698.52900000001,
+   "down_secs": 0
   },
   "2026-11-29": {
    "checks": 4,
    "down": 2,
-   "slow": 0
+   "slow": 0,
+   "secs": 100990.289,
+   "down_secs": 52463.954
   },
   "2026-11-30": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 58826.302,
+   "down_secs": 0
   },
   "2026-12-01": {
    "checks": 1,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   },
   "2026-12-02": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   },
   "2026-12-03": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 15988.886999999999,
+   "down_secs": 0
   },
   "2026-12-04": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 30941.729,
+   "down_secs": 0
   },
   "2026-12-05": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 83755.17199999999,
+   "down_secs": 0
   },
   "2026-12-06": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 81034.03400000001,
+   "down_secs": 0
   }
  },
  "script": {
   "2026-11-25": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 1463.884,
+   "down_secs": 0
   },
   "2026-11-26": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 91887.916,
+   "down_secs": 0
   },
   "2026-11-27": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 87887.89600000001,
+   "down_secs": 0
   },
   "2026-11-28": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 81698.52900000001,
+   "down_secs": 0
   },
   "2026-11-29": {
    "checks": 4,
    "down": 2,
-   "slow": 0
+   "slow": 0,
+   "secs": 100990.289,
+   "down_secs": 52463.954
   },
   "2026-11-30": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 58826.302,
+   "down_secs": 0
   },
   "2026-12-01": {
    "checks": 1,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   },
   "2026-12-02": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   },
   "2026-12-03": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 15988.886999999999,
+   "down_secs": 0
   },
   "2026-12-04": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 30941.729,
+   "down_secs": 0
   },
   "2026-12-05": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 83755.17199999999,
+   "down_secs": 0
   },
   "2026-12-06": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 81034.03400000001,
+   "down_secs": 0
   }
  },
  "mcp": {
   "2026-11-25": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 1463.884,
+   "down_secs": 0
   },
   "2026-11-26": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 91887.916,
+   "down_secs": 0
   },
   "2026-11-27": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 87887.89600000001,
+   "down_secs": 0
   },
   "2026-11-28": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 81698.52900000001,
+   "down_secs": 0
   },
   "2026-11-29": {
    "checks": 4,
    "down": 2,
-   "slow": 0
+   "slow": 0,
+   "secs": 100990.289,
+   "down_secs": 52463.954
   },
   "2026-11-30": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 58826.302,
+   "down_secs": 0
   },
   "2026-12-01": {
    "checks": 1,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   },
   "2026-12-02": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   },
   "2026-12-03": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 15988.886999999999,
+   "down_secs": 0
   },
   "2026-12-04": {
    "checks": 2,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 30941.729,
+   "down_secs": 0
   },
   "2026-12-05": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 83755.17199999999,
+   "down_secs": 0
   },
   "2026-12-06": {
    "checks": 3,
    "down": 0,
-   "slow": 0
+   "slow": 0,
+   "secs": 81034.03400000001,
+   "down_secs": 0
   }
  }
 }

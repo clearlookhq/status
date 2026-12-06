@@ -1,6 +1,6 @@
 # Clearlook status
 
-status.clearlook.dev: whether Clearlook is working, checked every 5 minutes from GitHub's servers
+status.clearlook.dev: whether Clearlook is working, checked every 5 minutes from GitHub's servers by a loop that one hourly run keeps going (`scripts/watch.mjs`)
 (outside Clearlook's own server), with 90 days of history and plain-words incident notes.
 
 - `scripts/components.mjs`: what is checked and what counts as working

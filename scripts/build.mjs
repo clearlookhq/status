@@ -26,16 +26,22 @@ const HEAD = { ok: 'All systems working', slow: 'Working, but slower than usual'
 
 const span = 90
 const dayList = Array.from({ length: span }, (_, i) => new Date(Date.now() - (span - 1 - i) * 86400_000).toISOString().slice(0, 10))
+// the first day with a check: the legend and the percentage start there, never before
+const first = Object.values(days).flatMap((d) => Object.keys(d)).sort()[0]
+const since = first && first > dayList[0] ? new Date(first + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : null
+const dur = (s) => (s < 3600 ? `${Math.max(1, Math.round(s / 60))} minutes` : `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min`)
+// uptime in time (scripts/check.mjs): seconds down over seconds watched
 function bars(id) {
   let up = 0, total = 0
   const cells = dayList.map((d) => {
     const x = days[id]?.[d]
-    if (!x) return `<i class="b none" title="${d}: no data"></i>`
-    total += x.checks
-    up += x.checks - x.down
-    const cls = x.down === 0 ? (x.slow > x.checks / 4 ? 'slow' : 'up') : x.down / x.checks > 0.1 ? 'down' : 'part'
-    const mins = x.down * 5
-    return `<i class="b ${cls}" title="${d}: ${x.down ? `down about ${mins} minutes` : 'no downtime'}"></i>`
+    if (!x || (!x.secs && !x.checks)) return `<i class="b none" title="${d}: ${first && d < first ? 'before monitoring started' : 'no data'}"></i>`
+    const secs = x.secs ?? x.checks * 300
+    const down = x.down_secs ?? x.down * 300
+    total += secs
+    up += secs - down
+    const cls = down === 0 ? (x.slow > x.checks / 4 ? 'slow' : 'up') : down / secs > 0.1 ? 'down' : 'part'
+    return `<i class="b ${cls}" title="${d}: ${down ? `down about ${dur(down)}` : 'no downtime'}"></i>`
   }).join('')
   const pct = total ? ((up / total) * 100).toFixed(2) + '%' : 'no data yet'
   return { cells, pct }
@@ -67,7 +73,7 @@ for (const c of COMPONENTS) {
   const s = now(c.id)
   const { cells, pct } = bars(c.id)
   comps += `<div class="comp"><div class="row"><span class="dot ${s}"></span><b>${esc(c.name)}</b><span class="says">${esc(c.says)}</span><span class="st">${{ up: 'Working', slow: 'Slow', down: 'Down', unknown: 'No data yet' }[s]}</span></div>
-<div class="bars" role="img" aria-label="${esc(c.name)}: last ${span} days, ${pct} up">${cells}</div><div class="legend"><span>${span} days ago</span><span>${pct} up</span><span>Today</span></div></div>`
+<div class="bars" role="img" aria-label="${esc(c.name)}: ${since ? `since ${since}` : `last ${span} days`}, ${pct} up">${cells}</div><div class="legend"><span>${span} days ago</span><span>${pct} up${since ? ` since ${since}` : ''}</span><span>Today</span></div></div>`
 }
 const incHtml = incidents.length ? incidents.slice(0, 20).map((i) => `<div class="inc"><h3>${esc(i.title)}</h3><div class="when">${i.date} · ${esc(i.status[0].toUpperCase() + i.status.slice(1))}</div>${i.body}</div>`).join('') : '<p class="quiet">No incidents yet.</p>'
 const checked = last ? new Date(last.at).toUTCString().replace(' GMT', ' UTC') : 'not yet'

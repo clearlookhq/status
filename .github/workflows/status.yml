@@ -1,41 +1,55 @@
 # Checks Clearlook every 5 minutes from GitHub's servers and publishes the status page to Cloudflare
 # Pages (status.clearlook.dev), so the page stays up when Clearlook's own server is down.
 # Secrets: CLOUDFLARE_API_TOKEN (Pages edit on the account only), CLOUDFLARE_ACCOUNT_ID.
+#
+#   watch     one run checks every 5 minutes for ~5h40m (scripts/watch.mjs); a new run is queued
+#             every hour, so there is always one running. GitHub's own */5 schedule fired only every
+#             6 to 9 hours, which is why checks live in a loop now
+#   publish   an incident note pushed: rebuild and deploy at once, without waiting for the watcher
 name: status
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
   push:
-    paths: ['incidents/**']
+    paths: ['incidents/**', 'scripts/build.mjs']
 permissions:
   contents: write
-concurrency:
-  group: status
-  cancel-in-progress: false
 jobs:
-  check:
+  watch:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    env:
-      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    timeout-minutes: 355
+    concurrency:
+      group: status-watch
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with:
           node-version: 22
-      - run: node scripts/check.mjs
-      - run: node scripts/build.mjs
-      - name: Keep the results
-        run: |
+      - run: |
           git config user.name "clearlook-status"
           git config user.email "status@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || git commit -m "checks $(date -u +%FT%TZ)" && git push
-      - name: Publish
-        # skipped until the Cloudflare secrets are added, so the checks still run without failing
-        if: env.HAS_CLOUDFLARE == 'true'
-        run: npx -y wrangler@4.45.0 pages deploy dist --project-name clearlook-status --branch main --commit-dirty=true
+      - run: node scripts/watch.mjs
+        env:
+          WATCH_MINUTES: 340
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: status-publish
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs
+      - run: npx -y wrangler@4.45.0 pages deploy dist --project-name clearlook-status --branch main --commit-dirty=true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
