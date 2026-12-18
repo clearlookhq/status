@@ -167,6 +167,13 @@
    "slow": 0,
    "secs": 8102.047000000002,
    "down_secs": 0
+  },
+  "2026-12-18": {
+   "checks": 1,
+   "down": 0,
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   }
  },
  "ingest": {
@@ -337,6 +344,13 @@
    "slow": 0,
    "secs": 8102.047000000002,
    "down_secs": 0
+  },
+  "2026-12-18": {
+   "checks": 1,
+   "down": 0,
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   }
  },
  "script": {
@@ -502,10 +516,10 @@
    "down_secs": 299.9875
   },
   "2026-12-18": {
-   "checks": 27,
+   "checks": 1,
    "down": 0,
    "slow": 0,
-   "secs": 8102.047000000002,
+   "secs": 0,
    "down_secs": 0
   }
  },
@@ -676,6 +690,13 @@
    "down": 0,
    "slow": 0,
    "secs": 8102.047000000002,
+   "down_secs": 0
+  },
+  "2026-12-18": {
+   "checks": 1,
+   "down": 0,
+   "slow": 0,
+   "secs": 0,
    "down_secs": 0
   }
  }
