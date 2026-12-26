@@ -223,6 +223,13 @@
    "slow": 0,
    "secs": 4801.280000000001,
    "down_secs": 0
+  },
+  "2026-12-26": {
+   "checks": 1,
+   "down": 0,
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   }
  },
  "ingest": {
@@ -448,6 +455,13 @@
    "down": 0,
    "slow": 0,
    "secs": 4801.280000000001,
+   "down_secs": 0
+  },
+  "2026-12-26": {
+   "checks": 1,
+   "down": 0,
+   "slow": 0,
+   "secs": 0,
    "down_secs": 0
   }
  },
@@ -675,6 +689,13 @@
    "slow": 0,
    "secs": 4801.280000000001,
    "down_secs": 0
+  },
+  "2026-12-26": {
+   "checks": 1,
+   "down": 0,
+   "slow": 0,
+   "secs": 0,
+   "down_secs": 0
   }
  },
  "mcp": {
@@ -900,6 +921,13 @@
    "down": 0,
    "slow": 0,
    "secs": 4801.280000000001,
+   "down_secs": 0
+  },
+  "2026-12-26": {
+   "checks": 1,
+   "down": 0,
+   "slow": 0,
+   "secs": 0,
    "down_secs": 0
   }
  }
