@@ -239,7 +239,7 @@
    "down_secs": 0
   },
   "2026-12-29": {
-   "checks": 6,
+   "checks": 7,
    "down": 0,
    "slow": 0,
    "secs": 1800.383,
@@ -486,7 +486,7 @@
    "down_secs": 0
   },
   "2026-12-29": {
-   "checks": 6,
+   "checks": 7,
    "down": 0,
    "slow": 0,
    "secs": 1800.383,
@@ -733,7 +733,7 @@
    "down_secs": 0
   },
   "2026-12-29": {
-   "checks": 6,
+   "checks": 7,
    "down": 0,
    "slow": 0,
    "secs": 1800.383,
@@ -980,7 +980,7 @@
    "down_secs": 0
   },
   "2026-12-29": {
-   "checks": 6,
+   "checks": 7,
    "down": 0,
    "slow": 0,
    "secs": 1800.383,
